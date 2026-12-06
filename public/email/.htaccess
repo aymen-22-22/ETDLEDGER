@@ -1,0 +1,18 @@
+# Email signature images: plain static files, served byte-for-byte.
+# The site's root .htaccess still applies here (http -> https redirect, real 404 for missing files);
+# this file only adds what email clients need.
+
+# No directory listing for /email/
+Options -Indexes
+
+<IfModule mod_mime.c>
+  AddType image/png .png
+</IfModule>
+
+# Cache for a year. File names never change; replace a file under a new name to update it.
+<IfModule mod_headers.c>
+  <FilesMatch "\.png$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+    Header unset Set-Cookie
+  </FilesMatch>
+</IfModule>
